@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GateCraft — Script Wars 2026</title>
+  <meta name="description" content="A logic-gate sandbox: place gates, wire them, toggle inputs and read the truth table. Vanilla HTML, CSS and JavaScript." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M8 10h6v12H8zM18 8l6 8-6 8' stroke='%2360a5fa' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div id="app-error" class="app-error" role="alert" hidden></div>
+  <div id="live-region" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="app-header">
+    <div class="container app-header__inner">
+      <div class="app-header__brand">
+        <span class="app-header__mark" aria-hidden="true">⚙</span>
+        <div>
+          <h1 class="app-header__title">GateCraft</h1>
+          <p class="app-header__sub">Wire logic gates together and watch the signal propagate.</p>
+        </div>
+      </div>
+      <div class="cluster">
+        <button class="btn btn--ghost btn--sm" id="theme-toggle" type="button" aria-label="Switch theme">
+          <span aria-hidden="true">◐</span> Theme
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container app-main" tabindex="-1">
+    <div data-mission-root></div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container app-footer__inner">
+      <p class="muted small">GateCraft · vanilla HTML, CSS and JavaScript · no frameworks, no network calls.</p>
+      <p class="muted small"><a href="README.md">README</a></p>
+    </div>
+  </footer>
+
+  <noscript><p class="container muted">This app needs JavaScript enabled.</p></noscript>
+
+  <script type="module" src="app.js"></script>
+  <script>
+    setTimeout(function () {
+      if (window.__mission) return;
+      var box = document.getElementById('app-error');
+      if (!box) return;
+      box.hidden = false;
+      box.textContent = 'The app did not start. Serve this folder over http (python3 -m http.server) instead of opening index.html directly.';
+    }, 1500);
+  </script>
+</body>
+</html>
